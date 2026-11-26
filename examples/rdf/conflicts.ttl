@@ -6,6 +6,6 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 
-<http://phenomebrowser.net/flopo/atlas/conflict/ad87d19c03f0c96c60e6255c> a fb:Conflict ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:kind "exclusive values" ;
+<http://phenomebrowser.net/flopo/saudi-flora/conflict/ad87d19c03f0c96c60e6255c> a fb:Conflict ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:kind "exclusive values" ;
   rdfs:comment "colour: a petal is not both white and yellow" ;
   fb:member <http://phenomebrowser.net/flopo/flora-assertion/25fe2fc7ae1ad8c8fe5384e8>, <http://phenomebrowser.net/flopo/flora-assertion/d1101411bec5a49c7520675f> ; fb:betweenSources true .

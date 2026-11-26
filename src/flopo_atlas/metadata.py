@@ -198,7 +198,7 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
     if meta.get("commit"):
         g.add((release, PROV.wasGeneratedBy, URIRef(f"{REPOSITORY}/commit/{meta.get('base_commit') or meta['commit']}")))
     for key, source in sorted(listing["sources"].items()):
-        node = URIRef(f"{DATA_NS}atlas/source/{key}")
+        node = URIRef(f"{DATA_NS}saudi-flora/source/{key}")
         g.add((release, DCTERMS.source, node))
         g.add((release, PROV.wasDerivedFrom, node))
         g.add((node, DCTERMS.title, Literal(source["title"])))
@@ -243,7 +243,7 @@ def void(meta: dict, listing: dict, history: list[dict]) -> str:
         if note:
             g.add((graph, DCTERMS.description, Literal(note, lang="en")))
         if f.get("source") in listing["sources"]:
-            g.add((graph, DCTERMS.source, URIRef(f"{DATA_NS}atlas/source/{f['source']}")))
+            g.add((graph, DCTERMS.source, URIRef(f"{DATA_NS}saudi-flora/source/{f['source']}")))
         g.add((url, DCTERMS.title, Literal(f"Graph {f['graph']}", lang="en")))
     return g.serialize(format="turtle")
 

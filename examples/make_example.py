@@ -166,7 +166,7 @@ def main(root: Path | None = None) -> None:
             numeric = low is not None or high is not None
             lines = [
                 f"<{node}> a fb:TraitRecord ;",
-                f"  fb:taxon {t} ; fb:source <{BASE}atlas/source/{source}> ;",
+                f"  fb:taxon {t} ; fb:source <{BASE}saudi-flora/source/{source}> ;",
                 f"  fb:bearer obo:{bearer} ; fb:quality obo:{quality} ;",
                 "  fb:evidence obo:ECO_0007319 ; fb:status \"accepted\" ;",
                 f"  fb:negated {'true' if negated else 'false'} ;",
@@ -193,9 +193,9 @@ def main(root: Path | None = None) -> None:
             records.append({"node": node, "source": source, "taxon": taxon, "bearer": bearer, "quality": quality,
                             "low": low, "high": high, "unit": unit})
     for source, taxon, words, reason, text, entity, quality_text in PENDING:
-        node = f"{BASE}atlas/pending/{digest(source, taxon, words)}"
+        node = f"{BASE}saudi-flora/pending/{digest(source, taxon, words)}"
         index[source].append(
-            f"<{node}> a fb:PendingStatement ; fb:taxon <{BASE}taxon/{taxon}> ; fb:source <{BASE}atlas/source/{source}> ;\n"
+            f"<{node}> a fb:PendingStatement ; fb:taxon <{BASE}taxon/{taxon}> ; fb:source <{BASE}saudi-flora/source/{source}> ;\n"
             f"  fb:text {q(words)} ; fb:reason {q(reason)} ; fb:context {q(text)} ; fb:entityText {q(entity)} ; "
             f"fb:qualityText {q(quality_text)} .")
     for key, *_ in SOURCES:
@@ -210,20 +210,20 @@ def main(root: Path | None = None) -> None:
             if taxon == key and (source, key) not in seen:
                 seen.add((source, key))
                 node = f"<{BASE}taxon-name/{key}/{source}/{digest(name, n=8)}>"
-                out.append(f"{t} fb:printedName {node} .\n{node} fb:name {q(name)} ; fb:source <{BASE}atlas/source/{source}> ; fb:page \"1\" .")
+                out.append(f"{t} fb:printedName {node} .\n{node} fb:name {q(name)} ; fb:source <{BASE}saudi-flora/source/{source}> ; fb:page \"1\" .")
     write("taxa.ttl", "\n".join(out) + "\n")
 
     # places and growth traits of source A
     t1 = f"<{BASE}taxon/example-florula-exemplaris>"
-    src = f"<{BASE}atlas/source/demo-a>"
+    src = f"<{BASE}saudi-flora/source/demo-a>"
     places = [
-        f"<{BASE}atlas/occurrence/{digest('a', 1)}> a fb:Occurrence ; fb:taxon {t1} ; fb:source {src} ; fb:locality \"Kenya\" .",
-        f"<{BASE}atlas/occurrence/{digest('a', 2)}> a fb:Occurrence ; fb:taxon {t1} ; fb:source {src} ; fb:locality \"Tanzania\" ;\n"
+        f"<{BASE}saudi-flora/occurrence/{digest('a', 1)}> a fb:Occurrence ; fb:taxon {t1} ; fb:source {src} ; fb:locality \"Kenya\" .",
+        f"<{BASE}saudi-flora/occurrence/{digest('a', 2)}> a fb:Occurrence ; fb:taxon {t1} ; fb:source {src} ; fb:locality \"Tanzania\" ;\n"
         f"  fb:lat \"-6.37\"^^xsd:decimal ; fb:lon \"34.89\"^^xsd:decimal ;\n"
         f"  geo:asWKT \"POINT (34.89 -6.37)\"^^geo:wktLiteral .",
-        f"<{BASE}atlas/occurrence/{digest('a', 3)}> a fb:Occurrence ; fb:taxon <{BASE}taxon/example-florula-minor> ; fb:source {src} ; "
+        f"<{BASE}saudi-flora/occurrence/{digest('a', 3)}> a fb:Occurrence ; fb:taxon <{BASE}taxon/example-florula-minor> ; fb:source {src} ; "
         f"fb:locality \"Kenya\" .",
-        f"<{BASE}atlas/growth/{digest('a', 'flowering')}> a fb:GrowthTrait ; fb:taxon {t1} ; fb:source {src} ;\n"
+        f"<{BASE}saudi-flora/growth/{digest('a', 'flowering')}> a fb:GrowthTrait ; fb:taxon {t1} ; fb:source {src} ;\n"
         f"  fb:trait \"flowering\" ; rdfs:label \"Flowering time\" ; fb:value \"March to May\" ; fb:month 3, 4, 5 .",
     ]
     write("demo-a-places.ttl", "\n\n".join(places) + "\n")
@@ -234,7 +234,7 @@ def main(root: Path | None = None) -> None:
     # a merged range and a contradiction, as the build of a real atlas finds them
     leaf_length = [r for r in records if r["taxon"] == "example-florula-exemplaris" and r["bearer"] == "PO_0025034" and r["quality"] == "PATO_0000122"]
     fac = f"{BASE}annotation-class/FAC_{digest('merged', 'leaf length', n=12)}"
-    node = f"<{BASE}atlas/merged/{digest('merged', t1)}>"
+    node = f"<{BASE}saudi-flora/merged/{digest('merged', t1)}>"
     merged = [
         f"<{fac}> a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( obo:PO_0025034 "
         f"[ a owl:Restriction ; owl:onProperty obo:RO_0000053 ; owl:someValuesFrom obo:PATO_0000122 ] ) ] .",
@@ -247,7 +247,7 @@ def main(root: Path | None = None) -> None:
     write("merged.ttl", "\n\n".join(merged) + "\n")
     petals = [r for r in records if r["taxon"] == "example-florula-exemplaris" and r["bearer"] == "PO_0009032" and r["quality"] in ("PATO_0000323", "PATO_0000324")]
     write("conflicts.ttl",
-          f"<{BASE}atlas/conflict/{digest('petal colour')}> a fb:Conflict ; fb:taxon {t1} ; fb:kind \"exclusive values\" ;\n"
+          f"<{BASE}saudi-flora/conflict/{digest('petal colour')}> a fb:Conflict ; fb:taxon {t1} ; fb:kind \"exclusive values\" ;\n"
           "  rdfs:comment \"colour: a petal is not both white and yellow\" ;\n"
           "  fb:member " + ", ".join(f"<{r['node']}>" for r in petals) + " ; fb:betweenSources true .\n")
 

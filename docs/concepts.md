@@ -48,7 +48,7 @@ It only checks what the site depends on: no local paths or secrets in the data, 
 
 ## The graphs
 
-Each input file is one named graph. Graph names are `<identifier space>atlas/graph/<name>`.
+Each input file is one named graph. Graph names are `<identifier space>saudi-flora/graph/<name>`.
 
 | Graph | Holds |
 |---|---|

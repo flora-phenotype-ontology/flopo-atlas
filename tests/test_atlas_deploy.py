@@ -76,8 +76,8 @@ def test_downloads_have_every_graph_and_flat_tables(tmp_path):
     from flopo_atlas import downloads as dl
 
     fb, base, obo = dl.FB, dl.BASE, dl.OBO
-    g = base + "atlas/graph/"
-    rec, alt, taxon, src = base + "flora-assertion/r1", base + "flora-assertion/r1/alternative/1", base + "taxon/ipni-1-1", base + "atlas/source/demo"
+    g = base + "saudi-flora/graph/"
+    rec, alt, taxon, src = base + "flora-assertion/r1", base + "flora-assertion/r1/alternative/1", base + "taxon/ipni-1-1", base + "saudi-flora/source/demo"
 
     def nq(graph, *triples):
         def obj(o):
@@ -94,13 +94,13 @@ def test_downloads_have_every_graph_and_flat_tables(tmp_path):
             (rec, fb + "status", '"accepted"'), (rec, fb + "negated", '"false"^^<http://www.w3.org/2001/XMLSchema#boolean>'),
             (rec, fb + "text", '"white\\tor rarely red"'), (rec, dl.RDFS_LABEL, '"leaf white or red"'),
             (rec, fb + "alternative", alt), (alt, fb + "quality", obo + "PATO_0000322"), (alt, fb + "frequency", '"rarely"'),
-            (base + "atlas/pending/p1", dl.RDF_TYPE, fb + "PendingStatement"),
+            (base + "saudi-flora/pending/p1", dl.RDF_TYPE, fb + "PendingStatement"),
         ),
         "01-demo-places.nq": nq(
             "demo/places",
-            (base + "atlas/occurrence/o1", dl.RDF_TYPE, fb + "Occurrence"),
-            (base + "atlas/occurrence/o1", fb + "taxon", taxon), (base + "atlas/occurrence/o1", fb + "source", src),
-            (base + "atlas/occurrence/o1", fb + "locality", '"Quebec"'),
+            (base + "saudi-flora/occurrence/o1", dl.RDF_TYPE, fb + "Occurrence"),
+            (base + "saudi-flora/occurrence/o1", fb + "taxon", taxon), (base + "saudi-flora/occurrence/o1", fb + "source", src),
+            (base + "saudi-flora/occurrence/o1", fb + "locality", '"Quebec"'),
         ),
         "02-empty-places.nq": "",
         "03-taxa.nq": nq(
@@ -187,7 +187,7 @@ def test_release_metadata_states_licence_version_and_every_file(tmp_path):
     (release / "web").mkdir()
     (release / "web" / "index.html").write_text("<html><head><title>x</title></head><body></body></html>")
     (release / "release.json").write_text(json.dumps({"stamp": "20261201-0900-web", "triples": 30, "commit": "abc"}))
-    graph = "http://phenomebrowser.net/flopo/atlas/graph/demo/index"
+    graph = "http://phenomebrowser.net/flopo/saudi-flora/graph/demo/index"
     (release / "downloads" / "downloads.json").write_text(json.dumps({
         "release": "20261130-1200-data", "sources": {"demo": {"label": "Demo", "title": "Demo flora"}},
         "graph_kinds": {"index": "flat records"}, "shared_graphs": {},

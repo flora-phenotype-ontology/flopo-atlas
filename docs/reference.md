@@ -30,7 +30,7 @@ A record is a subject of type `fb:TraitRecord`, with IRI `BASE flora-assertion/<
 | Property | Value | Notes |
 |---|---|---|
 | `fb:taxon` | taxon IRI | Required. The taxon must be in the `taxa` file. The taxon also points back with `fb:record`, so a `DESCRIBE` of the taxon leads to its records. |
-| `fb:source` | `BASE atlas/source/<key>` | Required. `<key>` must be the key of the file. |
+| `fb:source` | `BASE saudi-flora/source/<key>` | Required. `<key>` must be the key of the file. |
 | `fb:bearer` | `obo:` IRI | Required. The plant part: a Plant Ontology class, or a FLOPO class. |
 | `fb:quality` | `obo:` IRI | Required. The value: a PATO or FLOPO class. For a measurement, the attribute itself (length). A record with alternatives ("white or pink") has several. |
 | `fb:status` | string | Required. The result of the checks upstream. `accepted`, `review` and `blocked` are counted separately on the Coverage page. |
@@ -185,7 +185,8 @@ The deployment files read more variables (`ATLAS_RELEASES_DIR`, `ATLAS_RELEASE`,
 Two things are fixed in the code and not configurable:
 
 - the identifier space `http://phenomebrowser.net/flopo/` of the data IRIs and the `fb:` namespace;
-- the graph names `<identifier space>atlas/graph/<name>` and source IRIs `<identifier space>atlas/source/<key>`.
+- the graph names `<identifier space>saudi-flora/graph/<name>` and source IRIs `<identifier space>saudi-flora/source/<key>`.
+  The path segment `saudi-flora` is historical: the atlas began with two floras of Saudi Arabia, and published IRIs do not change. `flopo-model` writes the same IRIs.
 
 ## Checks
 

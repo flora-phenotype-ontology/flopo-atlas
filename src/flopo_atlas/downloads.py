@@ -465,7 +465,7 @@ def readme(meta: dict, files: list[dict], sources: dict[str, dict]) -> str:
         "----------",
         "",
         "N-Quads, gzip-compressed, one file per named graph. Graph names are",
-        "http://phenomebrowser.net/flopo/atlas/graph/<name>. Blank-node labels are distinct",
+        "http://phenomebrowser.net/flopo/saudi-flora/graph/<name>. Blank-node labels are distinct",
         "between files, so the files can be loaded together or concatenated. Loading all files",
         f"into a SPARQL store reproduces the endpoint of the site ({PUBLIC}sparql).",
         "",

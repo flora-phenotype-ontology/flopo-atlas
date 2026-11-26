@@ -6,13 +6,13 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 
-<http://phenomebrowser.net/flopo/atlas/occurrence/4f395a2e9ea1c0680348d384> a fb:Occurrence ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-a> ; fb:locality "Kenya" .
+<http://phenomebrowser.net/flopo/saudi-flora/occurrence/4f395a2e9ea1c0680348d384> a fb:Occurrence ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-a> ; fb:locality "Kenya" .
 
-<http://phenomebrowser.net/flopo/atlas/occurrence/29c58cb14a610e5fa72f134c> a fb:Occurrence ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-a> ; fb:locality "Tanzania" ;
+<http://phenomebrowser.net/flopo/saudi-flora/occurrence/29c58cb14a610e5fa72f134c> a fb:Occurrence ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-a> ; fb:locality "Tanzania" ;
   fb:lat "-6.37"^^xsd:decimal ; fb:lon "34.89"^^xsd:decimal ;
   geo:asWKT "POINT (34.89 -6.37)"^^geo:wktLiteral .
 
-<http://phenomebrowser.net/flopo/atlas/occurrence/16399384358cadee0add9bee> a fb:Occurrence ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-minor> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-a> ; fb:locality "Kenya" .
+<http://phenomebrowser.net/flopo/saudi-flora/occurrence/16399384358cadee0add9bee> a fb:Occurrence ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-minor> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-a> ; fb:locality "Kenya" .
 
-<http://phenomebrowser.net/flopo/atlas/growth/fe48ebeb1833fe95716cfcb3> a fb:GrowthTrait ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-a> ;
+<http://phenomebrowser.net/flopo/saudi-flora/growth/fe48ebeb1833fe95716cfcb3> a fb:GrowthTrait ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-a> ;
   fb:trait "flowering" ; rdfs:label "Flowering time" ; fb:value "March to May" ; fb:month 3, 4, 5 .

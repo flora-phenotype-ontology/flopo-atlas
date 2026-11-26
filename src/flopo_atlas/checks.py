@@ -29,7 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DATA_NS = "http://phenomebrowser.net/flopo/"
-FLOPO_GRAPH = "http://phenomebrowser.net/flopo/atlas/graph/flopo"
+FLOPO_GRAPH = "http://phenomebrowser.net/flopo/saudi-flora/graph/flopo"
 FB = "http://phenomebrowser.net/flopo/browse#"
 OBO = "http://purl.obolibrary.org/obo/"
 FORBIDDEN_IRI = re.compile(r"w3id\.org/flopo|^file:|//localhost[:/]|//127\.0\.0\.1[:/]")

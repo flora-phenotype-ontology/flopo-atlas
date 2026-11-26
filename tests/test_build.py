@@ -52,7 +52,7 @@ def test_build_writes_manifest_with_relative_files_and_graph_names(example_data)
     manifest = json.loads((example_data / "manifest.json").read_text())
     assert list(manifest)[:3] == ["demo-a/index", "demo-a/places", "demo-b/index"] and manifest["vocab"]["file"] == "rdf/vocab.nt"
     assert all(not Path(entry["file"]).is_absolute() for entry in manifest.values())
-    assert manifest["taxa"]["graph"].endswith("/atlas/graph/taxa")
+    assert manifest["taxa"]["graph"].endswith("/saudi-flora/graph/taxa")
     assert (example_data / "attributes.json").exists() and (example_data / "patterns.json").exists()
 
 
@@ -90,7 +90,7 @@ def test_a_record_that_has_its_groups_keeps_them(tmp_path):
         f"{rec} <{FB}bearer> <http://purl.obolibrary.org/obo/PO_0025034> .\n"
         f"{rec} <{FB}quality> <http://purl.obolibrary.org/obo/PATO_0000323> .\n"
         f"{rec} <{FB}taxon> <http://phenomebrowser.net/flopo/taxon/t> .\n"
-        f"{rec} <{FB}source> <http://phenomebrowser.net/flopo/atlas/source/one> .\n"
+        f"{rec} <{FB}source> <http://phenomebrowser.net/flopo/saudi-flora/source/one> .\n"
         f'{rec} <{FB}status> "accepted" .\n{rec} <{FB}text> "white" .\n{rec} <{FB}negated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n'
         f"{rec} <{FB}organGroup> <{FB}organ-root> .\n"
         f"{rec} <{FB}traitGroup> <{FB}trait-shape> .\n"
@@ -160,7 +160,7 @@ def test_a_record_the_site_could_not_show_is_a_problem(tmp_path):
     (src / "one-index.nt").write_text(
         f"{rec} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <{FB}TraitRecord> .\n"
         f"{rec} <{FB}taxon> <http://phenomebrowser.net/flopo/taxon/elsewhere> .\n"
-        f"{rec} <{FB}source> <http://phenomebrowser.net/flopo/atlas/source/other> .\n"
+        f"{rec} <{FB}source> <http://phenomebrowser.net/flopo/saudi-flora/source/other> .\n"
         f"{rec} <{FB}bearer> <http://purl.obolibrary.org/obo/PO_0025034> .\n")
     out = tmp_path / "out"
     out.mkdir()
@@ -168,4 +168,4 @@ def test_a_record_the_site_could_not_show_is_a_problem(tmp_path):
         build(src, out, PO, PATO)
     message = str(caught.value)
     assert "no fb:status" in message and "no fb:text" in message and "no fb:quality" in message
-    assert "taxon/elsewhere" in message and "atlas/source/other in one-index" in message
+    assert "taxon/elsewhere" in message and "saudi-flora/source/other in one-index" in message

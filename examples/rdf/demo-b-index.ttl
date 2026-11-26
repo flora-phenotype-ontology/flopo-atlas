@@ -7,7 +7,7 @@
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/9b398e276414678fa07b3fef> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0025034 ; fb:quality obo:PATO_0000947 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -16,7 +16,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> fb:record <http://phenomebrowser.net/flopo/flora-assertion/9b398e276414678fa07b3fef> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/10ea5d8abf7b4ba81620a57a> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0025034 ; fb:quality obo:PATO_0000122 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -25,7 +25,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> fb:record <http://phenomebrowser.net/flopo/flora-assertion/10ea5d8abf7b4ba81620a57a> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/d1101411bec5a49c7520675f> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0009032 ; fb:quality obo:PATO_0000324 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -34,7 +34,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> fb:record <http://phenomebrowser.net/flopo/flora-assertion/d1101411bec5a49c7520675f> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/cb94acd737565e9a68c0b68a> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0000003 ; fb:quality obo:PATO_0000119 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -43,7 +43,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> fb:record <http://phenomebrowser.net/flopo/flora-assertion/cb94acd737565e9a68c0b68a> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/26d9970cb91aab5b64264e24> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0025034 ; fb:quality obo:PATO_0001877 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -52,7 +52,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> fb:record <http://phenomebrowser.net/flopo/flora-assertion/26d9970cb91aab5b64264e24> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/1c0c6016c28074b5c7a54d85> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0009046 ; fb:quality obo:PATO_0000323 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -61,7 +61,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> fb:record <http://phenomebrowser.net/flopo/flora-assertion/1c0c6016c28074b5c7a54d85> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/5919c9295ebdbf0f5edff2e5> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0009001 ; fb:quality obo:PATO_0000320 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -70,7 +70,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> fb:record <http://phenomebrowser.net/flopo/flora-assertion/5919c9295ebdbf0f5edff2e5> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/38bf322b6fec732844de7039> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-spinosa> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-demoplanta-spinosa> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0009010 ; fb:quality obo:PATO_0000322 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -79,7 +79,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-demoplanta-spinosa> fb:record <http://phenomebrowser.net/flopo/flora-assertion/38bf322b6fec732844de7039> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/4108530a0f02c1b67f39f721> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0025034 ; fb:quality obo:PATO_0000320 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -88,7 +88,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> fb:record <http://phenomebrowser.net/flopo/flora-assertion/4108530a0f02c1b67f39f721> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/cabdde612ecd14e0bb1d68f1> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0025034 ; fb:quality obo:PATO_0000453 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;
@@ -97,7 +97,7 @@
 <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> fb:record <http://phenomebrowser.net/flopo/flora-assertion/cabdde612ecd14e0bb1d68f1> .
 
 <http://phenomebrowser.net/flopo/flora-assertion/7dec8d35b4f44aba1c572469> a fb:TraitRecord ;
-  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ;
+  fb:taxon <http://phenomebrowser.net/flopo/taxon/example-testia-viridis> ; fb:source <http://phenomebrowser.net/flopo/saudi-flora/source/demo-b> ;
   fb:bearer obo:PO_0009001 ; fb:quality obo:PATO_0000322 ;
   fb:evidence obo:ECO_0007319 ; fb:status "accepted" ;
   fb:negated false ;

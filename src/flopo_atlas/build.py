@@ -47,8 +47,8 @@ from flopo_atlas.vocab import ORGAN_GROUPS, TRAIT_GROUPS, Vocabulary, curie, iri
 
 BASE = "http://phenomebrowser.net/flopo/"
 FB = BASE + "browse#"
-GRAPH = BASE + "atlas/graph/"
-SOURCE = BASE + "atlas/source/"
+GRAPH = BASE + "saudi-flora/graph/"
+SOURCE = BASE + "saudi-flora/source/"
 OBO = "http://purl.obolibrary.org/obo/"
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 RDFS_LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
