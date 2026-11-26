@@ -116,6 +116,7 @@ data/
 ```
 
 `summary.json` holds, per source: `assertions` (records), `gate_<status>`, `pending`, `occurrences`, `growth_traits`, `phenotype_rows`, `rows_formalized`; and `merged_ranges`, `conflicts` (counts per kind), `unlabelled_terms`, and `taxa` (`taxa`, `with_wfo`, `with_ipni`, `families`, `per_source`, `in_all_sources`).
+An optional entry `starters` names the taxa of the first two cards on the overview page: `{"taxon": {"key": "<taxon key>", "label": "<name>", "floras": 3}, "compare": [{"key": "...", "label": "..."}, {"key": "...", "label": "..."}]}`. Without it the cards lead to the Taxa and Compare pages.
 
 ### Release directory
 
