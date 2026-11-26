@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flopo-atlas"
+version = "0.1.0"
+description = "The FLOPO trait atlas: a web site that serves plant traits annotated with FLOPO, per taxon and per trait."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "BSD-3-Clause" }
+dependencies = [
+    "pyoxigraph>=0.4",
+    "rdflib>=7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+crawl = ["playwright>=1.40"]
+
+[project.scripts]
+flopo-atlas = "flopo_atlas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+flopo_atlas = ["web/*", "web/data/*", "country_names.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

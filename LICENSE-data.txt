@@ -1,0 +1,11 @@
+The example data in examples/ (the RDF files, the sources table, the FLOPO terms table,
+patterns.json and the script that writes them) were written for this repository. They are
+dedicated to the public domain under CC0 1.0 Universal:
+
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+To the extent possible under law, the FLOPO developers have waived all copyright and related or
+neighbouring rights to these files.
+
+The excerpts of the Plant Ontology and PATO in examples/ontology/ are not covered by this
+statement. See NOTICE.md.
