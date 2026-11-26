@@ -1,0 +1,27 @@
+@prefix fb: <http://phenomebrowser.net/flopo/browse#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+
+<http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> a fb:Taxon ; rdfs:label "Florula exemplaris" ; fb:family "Exemplariaceae" .
+<http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> fb:printedName <http://phenomebrowser.net/flopo/taxon-name/example-florula-exemplaris/demo-a/3b5f6bac> .
+<http://phenomebrowser.net/flopo/taxon-name/example-florula-exemplaris/demo-a/3b5f6bac> fb:name "Florula exemplaris" ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-a> ; fb:page "1" .
+<http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> fb:printedName <http://phenomebrowser.net/flopo/taxon-name/example-florula-exemplaris/demo-b/3b5f6bac> .
+<http://phenomebrowser.net/flopo/taxon-name/example-florula-exemplaris/demo-b/3b5f6bac> fb:name "Florula exemplaris" ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ; fb:page "1" .
+<http://phenomebrowser.net/flopo/taxon/example-florula-minor> a fb:Taxon ; rdfs:label "Florula minor" ; fb:family "Exemplariaceae" .
+<http://phenomebrowser.net/flopo/taxon/example-florula-minor> fb:printedName <http://phenomebrowser.net/flopo/taxon-name/example-florula-minor/demo-a/791ed678> .
+<http://phenomebrowser.net/flopo/taxon-name/example-florula-minor/demo-a/791ed678> fb:name "Florula minor" ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-a> ; fb:page "1" .
+<http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> a fb:Taxon ; rdfs:label "Demoplanta alba" ; fb:family "Demoplantaceae" .
+<http://phenomebrowser.net/flopo/taxon/example-demoplanta-alba> fb:printedName <http://phenomebrowser.net/flopo/taxon-name/example-demoplanta-alba/demo-b/18cda3d1> .
+<http://phenomebrowser.net/flopo/taxon-name/example-demoplanta-alba/demo-b/18cda3d1> fb:name "Demoplanta alba" ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ; fb:page "1" .
+<http://phenomebrowser.net/flopo/taxon/example-demoplanta-spinosa> a fb:Taxon ; rdfs:label "Demoplanta spinosa" ; fb:family "Demoplantaceae" .
+<http://phenomebrowser.net/flopo/taxon/example-demoplanta-spinosa> fb:printedName <http://phenomebrowser.net/flopo/taxon-name/example-demoplanta-spinosa/demo-a/5eb999cd> .
+<http://phenomebrowser.net/flopo/taxon-name/example-demoplanta-spinosa/demo-a/5eb999cd> fb:name "Demoplanta spinosa" ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-a> ; fb:page "1" .
+<http://phenomebrowser.net/flopo/taxon/example-demoplanta-spinosa> fb:printedName <http://phenomebrowser.net/flopo/taxon-name/example-demoplanta-spinosa/demo-b/5eb999cd> .
+<http://phenomebrowser.net/flopo/taxon-name/example-demoplanta-spinosa/demo-b/5eb999cd> fb:name "Demoplanta spinosa" ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ; fb:page "1" .
+<http://phenomebrowser.net/flopo/taxon/example-testia-viridis> a fb:Taxon ; rdfs:label "Testia viridis" ; fb:family "Testiaceae" .
+<http://phenomebrowser.net/flopo/taxon/example-testia-viridis> fb:printedName <http://phenomebrowser.net/flopo/taxon-name/example-testia-viridis/demo-b/f0aa54ff> .
+<http://phenomebrowser.net/flopo/taxon-name/example-testia-viridis/demo-b/f0aa54ff> fb:name "Testia viridis" ; fb:source <http://phenomebrowser.net/flopo/atlas/source/demo-b> ; fb:page "1" .

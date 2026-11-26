@@ -1,0 +1,15 @@
+@prefix fb: <http://phenomebrowser.net/flopo/browse#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+
+<http://phenomebrowser.net/flopo/annotation-class/FAC_c882c758b336> a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( obo:PO_0025034 [ a owl:Restriction ; owl:onProperty obo:RO_0000053 ; owl:someValuesFrom obo:PATO_0000122 ] ) ] .
+
+<http://phenomebrowser.net/flopo/atlas/merged/8392fe78e49965a4bd1f1964> a fb:MergedTrait ; fb:taxon <http://phenomebrowser.net/flopo/taxon/example-florula-exemplaris> ; rdfs:label "leaf length 2.5–6 cm" ; fb:bearer obo:PO_0025034 ;
+  fb:attribute obo:PATO_0000122 ; fb:phenotypeClass <http://phenomebrowser.net/flopo/annotation-class/FAC_c882c758b336> ; fb:unit obo:UO_0000015 ; fb:unitSymbol "cm" ;
+  fb:low "2.5"^^xsd:decimal ; fb:high "6"^^xsd:decimal ; fb:sourceCount 2 ;
+  fb:member <http://phenomebrowser.net/flopo/flora-assertion/8ca5c55c9136822824601a40>, <http://phenomebrowser.net/flopo/flora-assertion/10ea5d8abf7b4ba81620a57a> ;
+  prov:wasDerivedFrom <http://phenomebrowser.net/flopo/flora-assertion/8ca5c55c9136822824601a40>, <http://phenomebrowser.net/flopo/flora-assertion/10ea5d8abf7b4ba81620a57a> .

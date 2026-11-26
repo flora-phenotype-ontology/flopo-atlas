@@ -1,0 +1,24 @@
+{
+ "model": "<h3>The model in one page</h3><p>This page is a placeholder written for the example data. A real deployment brings its own description of the annotation patterns.</p>",
+ "intro": "<h3>What goes into OWL and what stays in RDF</h3><p>In the example, a record is a node of type <code>fb:TraitRecord</code>; a qualitative record also has an annotation class.</p>",
+ "patterns": [
+  {
+   "id": "00",
+   "title": "Part and quality",
+   "intent": "A part of the plant has a quality.",
+   "wording": "\"leaves glabrous\", \"petals white\"",
+   "selector": "?r fb:bearer ?b ; fb:quality ?q . FILTER NOT EXISTS { ?r fb:negated true } FILTER NOT EXISTS { ?r fb:low ?x }",
+   "html": "<p>The record names a plant part and a quality.</p>",
+   "source": "https://github.com/flora-phenotype-ontology/flopo-atlas/blob/main/docs/reference.md"
+  },
+  {
+   "id": "01",
+   "title": "Negation",
+   "intent": "A part of the plant does not have a quality.",
+   "wording": "\"stem not spiny\"",
+   "selector": "?r fb:negated true .",
+   "html": "<p>The record has <code>fb:negated true</code>.</p>",
+   "source": "https://github.com/flora-phenotype-ontology/flopo-atlas/blob/main/docs/reference.md"
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+format-version: 1.2
+ontology: pato-excerpt
+property_value: terms:license https://creativecommons.org/licenses/by/3.0/
+remark: Excerpt of PATO (CC BY 3.0) for the examples of flopo-atlas: a few terms and their ancestors, without definitions.
+
+[Term]
+id: PATO:0000001
+name: characteristic
+synonym: "quality" EXACT [OBO:legacy]
+
+[Term]
+id: PATO:0000014
+name: color
+subset: attribute_slim
+synonym: "colour" EXACT []
+synonym: "relative color" EXACT []
+is_a: PATO:0000051 ! morphology
+is_a: PATO:0001300 ! optical quality
+
+[Term]
+id: PATO:0000051
+name: morphology
+subset: attribute_slim
+is_a: PATO:0001241 ! physical object characteristic
+
+[Term]
+id: PATO:0000052
+name: shape
+subset: attribute_slim
+synonym: "relational shape quality" EXACT []
+is_a: PATO:0000051 ! morphology
+
+[Term]
+id: PATO:0000066
+name: pilosity
+subset: attribute_slim
+is_a: PATO:0000150 ! texture
+
+[Term]
+id: PATO:0000070
+name: amount
+subset: attribute_slim
+synonym: "count in organism" RELATED []
+synonym: "number" RELATED []
+synonym: "presence" RELATED []
+synonym: "presence or absence in organism" EXACT []
+synonym: "quantitative" EXACT []
+is_a: PATO:0001241 ! physical object characteristic
+
+[Term]
+id: PATO:0000117
+name: size
+subset: attribute_slim
+is_a: PATO:0000051 ! morphology
+
+[Term]
+id: PATO:0000119
+name: height
+subset: attribute_slim
+is_a: PATO:0001708 ! 1-D extent
+
+[Term]
+id: PATO:0000122
+name: length
+subset: attribute_slim
+is_a: PATO:0001708 ! 1-D extent
+
+[Term]
+id: PATO:0000150
+name: texture
+subset: attribute_slim
+is_a: PATO:0000051 ! morphology
+
+[Term]
+id: PATO:0000261
+name: maturity
+subset: attribute_slim
+is_a: PATO:0001995 ! organismal quality
+
+[Term]
+id: PATO:0000320
+name: green
+synonym: "greenish" RELATED [https://www.upov.int/documents/d/upov/tgp-documents-en-tgp_14.pdf]
+is_a: PATO:0000014 ! color
+
+[Term]
+id: PATO:0000322
+name: red
+synonym: "reddish" RELATED [https://www.upov.int/documents/d/upov/tgp-documents-en-tgp_14.pdf]
+is_a: PATO:0000014 ! color
+
+[Term]
+id: PATO:0000323
+name: white
+synonym: "whitish" RELATED []
+is_a: PATO:0000014 ! color
+
+[Term]
+id: PATO:0000324
+name: yellow
+synonym: "yellowish" RELATED [https://www.upov.int/documents/d/upov/tgp-documents-en-tgp_14.pdf]
+is_a: PATO:0000014 ! color
+
+[Term]
+id: PATO:0000453
+name: glabrous
+synonym: "hairless" RELATED []
+is_a: PATO:0000066 ! pilosity
+
+[Term]
+id: PATO:0000455
+name: pubescent
+is_a: PATO:0000261 ! maturity
+
+[Term]
+id: PATO:0000467
+name: present
+synonym: "present in organism" RELATED []
+is_a: PATO:0000070 ! amount
+
+[Term]
+id: PATO:0000921
+name: width
+subset: attribute_slim
+synonym: "breadth" RELATED []
+is_a: PATO:0001708 ! 1-D extent
+
+[Term]
+id: PATO:0000944
+name: sharpness
+subset: attribute_slim
+synonym: "apiculate" EXACT []
+is_a: PATO:0000052 ! shape
+
+[Term]
+id: PATO:0000947
+name: elliptic
+synonym: "ellipse-shaped" EXACT []
+synonym: "ellipsoid" EXACT []
+synonym: "elliptical" EXACT []
+synonym: "oval" RELATED []
+synonym: "ovoid" RELATED []
+is_a: PATO:0002318 ! superelliptic
+
+[Term]
+id: PATO:0000954
+name: pink
+synonym: "pinkish" RELATED [https://www.upov.int/documents/d/upov/tgp-documents-en-tgp_14.pdf]
+is_a: PATO:0000322 ! red
+
+[Term]
+id: PATO:0001199
+name: linear
+is_a: PATO:0000052 ! shape
+
+[Term]
+id: PATO:0001241
+name: physical object characteristic
+synonym: "monadic quality of a continuant" EXACT []
+synonym: "monadic quality of an object" NARROW []
+synonym: "monadic quality of continuant" NARROW []
+synonym: "multiply inhering quality of a physical entity" EXACT []
+synonym: "physical object quality" EXACT [OBO:legacy]
+synonym: "quality of a continuant" EXACT []
+synonym: "quality of a single physical entity" EXACT []
+synonym: "quality of an object" EXACT []
+synonym: "quality of continuant" EXACT []
+is_a: PATO:0000001 ! characteristic
+
+[Term]
+id: PATO:0001300
+name: optical quality
+subset: attribute_slim
+is_a: PATO:0070060 ! quality of interaction of a substance with electromagnetic radiation
+
+[Term]
+id: PATO:0001365
+name: spiny
+is_a: PATO:0001925 ! surface feature shape
+
+[Term]
+id: PATO:0001419
+name: sharp
+is_a: PATO:0000944 ! sharpness
+
+[Term]
+id: PATO:0001708
+name: 1-D extent
+subset: attribute_slim
+synonym: "1-D size" EXACT []
+is_a: PATO:0000117 ! size
+
+[Term]
+id: PATO:0001865
+name: spheroid
+synonym: "sphericality" RELATED []
+is_a: PATO:0002007 ! convex 3-D shape
+
+[Term]
+id: PATO:0001877
+name: lanceolate
+synonym: "spear-shaped" EXACT []
+is_a: PATO:0001419 ! sharp
+
+[Term]
+id: PATO:0001891
+name: ovate
+synonym: "eccentric" RELATED []
+synonym: "egg-shaped" EXACT []
+synonym: "oval" EXACT []
+synonym: "ovoid" EXACT []
+is_a: PATO:0001865 ! spheroid
+
+[Term]
+id: PATO:0001925
+name: surface feature shape
+subset: attribute_slim
+is_a: PATO:0000052 ! shape
+
+[Term]
+id: PATO:0001995
+name: organismal quality
+is_a: PATO:0001241 ! physical object characteristic
+
+[Term]
+id: PATO:0002006
+name: 2-D shape
+subset: attribute_slim
+synonym: "2-D projection" RELATED []
+synonym: "cross-sectional" RELATED []
+is_a: PATO:0000052 ! shape
+
+[Term]
+id: PATO:0002007
+name: convex 3-D shape
+subset: attribute_slim
+is_a: PATO:0002266 ! 3-D shape
+
+[Term]
+id: PATO:0002198
+name: quality of a substance
+subset: attribute_slim
+is_a: PATO:0001241 ! physical object characteristic
+
+[Term]
+id: PATO:0002266
+name: 3-D shape
+is_a: PATO:0000052 ! shape
+
+[Term]
+id: PATO:0002318
+name: superelliptic
+synonym: "Lamé curve" EXACT []
+is_a: PATO:0002006 ! 2-D shape
+
+[Term]
+id: PATO:0070060
+name: quality of interaction of a substance with electromagnetic radiation
+subset: attribute_slim
+is_a: PATO:0002198 ! quality of a substance
