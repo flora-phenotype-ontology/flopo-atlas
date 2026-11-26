@@ -1,0 +1,172 @@
+# The atlas behind nginx: the files of one release, the SPARQL endpoint (QLever), data IRIs and
+# the vote service. The nginx image fills in the ${ATLAS_*} variables from its environment when it
+# starts (docker-compose.yml); the $variables of nginx itself are left alone.
+#
+#   ATLAS_RELEASE           name of the release directory that is served
+#   ATLAS_QLEVER_UPSTREAM   host:port of the QLever server
+#   ATLAS_FEEDBACK_UPSTREAM host:port of the vote service
+#   ATLAS_TRUSTED_PROXY     address range of a reverse proxy in front of this server whose
+#                           X-Forwarded-For is believed (127.0.0.1 when there is none)
+#   ATLAS_SPARQL_RATE       query rate allowed per client, such as 10r/s
+
+# The client address, for the rate limits and the vote service: the address that connects, or the
+# one a trusted reverse proxy reports.
+set_real_ip_from ${ATLAS_TRUSTED_PROXY};
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+
+limit_req_zone $binary_remote_addr zone=atlas_sparql:10m rate=${ATLAS_SPARQL_RATE};
+limit_req_zone $binary_remote_addr zone=atlas_feedback:10m rate=3r/s;
+
+# Browser downloads cannot set Accept, so ?format= chooses the result format.
+map $arg_format $atlas_sparql_accept {
+    csv      "text/csv";
+    tsv      "text/tab-separated-values";
+    json     "application/sparql-results+json";
+    xml      "application/sparql-results+xml";
+    default  $http_accept;
+}
+
+# Data IRIs: RDF for clients that ask for it, the browser for everyone else.
+map $http_accept $atlas_rdf_type {
+    default                       "";
+    "~*application/n-triples"     "application/n-triples";
+    "~*text/turtle"               "text/turtle";
+    "~*application/rdf\+xml"      "text/turtle";
+    "~*application/ld\+json"      "text/turtle";
+}
+
+upstream atlas_qlever {
+    server ${ATLAS_QLEVER_UPSTREAM};
+}
+
+upstream atlas_feedback {
+    server ${ATLAS_FEEDBACK_UPSTREAM};
+}
+
+server {
+    listen 80;
+    server_name _;
+
+    root /srv/atlas/${ATLAS_RELEASE}/web;
+    charset utf-8;
+    absolute_redirect off;
+    add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+
+    # Query results and the taxon index are large; they compress well.
+    gzip on;
+    gzip_proxied any;
+    gzip_min_length 1024;
+    gzip_types application/sparql-results+json application/json application/javascript text/css text/csv
+               text/tab-separated-values text/turtle application/n-triples;
+
+    location = / {
+        try_files /index.html =404;
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        add_header Cache-Control "no-cache";
+    }
+
+    # The files of the browser and the files made for the release.
+    location ~ "^/(index\.html|app\.js|styles\.css|about\.html|summary\.json|release\.json|inaturalist\.json|places\.json|taxa\.json|country-taxa\.json|patterns\.json|attributes\.json|downloads\.json|precomputed-queries\.json|precomputed/[a-zA-Z]+\.json)$" {
+        try_files $uri =404;
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        add_header Cache-Control "no-cache";
+    }
+
+    # The description of the dataset (flopo-atlas metadata): VoID/DCAT, schema.org, versions.
+    location ~ "^/(void\.ttl|dataset\.jsonld|versions\.json)$" {
+        try_files $uri =404;
+        types { text/turtle ttl; application/ld+json jsonld; application/json json; }
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Cache-Control "no-cache";
+    }
+
+    # The dataset and its versions: the description to a program that asks for RDF, the Downloads
+    # page to a browser.
+    location ~ "^/(dataset|release/[0-9]+-[0-9]+)$" {
+        if ($atlas_rdf_type) { rewrite ^ /void.ttl last; }
+        return 303 $http_x_forwarded_prefix/#/downloads;
+    }
+
+    # Country outlines of the Map page (an exact match, before the data IRIs below).
+    location = /data/countries.geojson {
+        try_files $uri =404;
+        default_type application/geo+json;
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    # Bulk downloads of the release (flopo-atlas downloads). "^~" keeps the data-IRI patterns
+    # below from matching these paths.
+    location ^~ /downloads/ {
+        root /srv/atlas/${ATLAS_RELEASE};
+        types { text/plain txt cff; application/json json; application/gzip gz; text/turtle ttl; application/ld+json jsonld; }
+        default_type application/octet-stream;
+        gzip off;
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Cache-Control "no-cache";
+    }
+
+    # Votes on annotations: the vote service. It checks a voted record against this site's own
+    # endpoint. No CORS: only this site may vote.
+    location ^~ /feedback/ {
+        limit_req zone=atlas_feedback burst=30 nodelay;
+        limit_req_status 429;
+        client_max_body_size 8k;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-Prefix $http_x_forwarded_prefix;
+        proxy_set_header X-Forwarded-For "";
+        proxy_set_header X-Atlas-Client $remote_addr;
+        proxy_set_header X-Atlas-Sparql http://${ATLAS_QLEVER_UPSTREAM}/;
+        proxy_set_header X-Atlas-Release ${ATLAS_RELEASE};
+        proxy_read_timeout 30s;
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        add_header Cache-Control "no-store" always;
+        proxy_pass http://atlas_feedback;
+    }
+
+    location = /sparql {
+        limit_req zone=atlas_sparql burst=40 nodelay;
+        limit_req_status 429;
+        client_max_body_size 64k;
+        if ($request_method = OPTIONS) {
+            add_header Access-Control-Allow-Origin "*";
+            add_header Access-Control-Allow-Methods "GET, POST, OPTIONS";
+            add_header Access-Control-Allow-Headers "Content-Type, Accept";
+            return 204;
+        }
+        proxy_set_header Accept $atlas_sparql_accept;
+        proxy_read_timeout 60s;
+        proxy_hide_header Access-Control-Allow-Origin;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        proxy_pass http://atlas_qlever;
+    }
+
+    # Data IRIs http://<identifier space>/<namespace>/<id> served at <namespace>/<id>.
+    location ~ "^/taxon/([A-Za-z0-9._~-]+)$" {
+        error_page 418 = @describe;
+        if ($atlas_rdf_type) { return 418; }
+        return 303 $http_x_forwarded_prefix/#/taxon/$1;
+    }
+
+    location ~ "^/[a-z-]+/[A-Za-z0-9._~/-]+$" {
+        error_page 418 = @describe;
+        if ($atlas_rdf_type) { return 418; }
+        return 303 $http_x_forwarded_prefix/#/query?describe=http%3A%2F%2Fphenomebrowser.net%2Fflopo$uri;
+    }
+
+    location @describe {
+        limit_req zone=atlas_sparql burst=40 nodelay;
+        proxy_set_header Accept $atlas_rdf_type;
+        proxy_hide_header Access-Control-Allow-Origin;
+        add_header Access-Control-Allow-Origin "*" always;
+        proxy_pass http://atlas_qlever/?query=DESCRIBE%20%3Chttp%3A%2F%2Fphenomebrowser.net%2Fflopo$uri%3E;
+    }
+
+    location / {
+        return 404;
+    }
+}

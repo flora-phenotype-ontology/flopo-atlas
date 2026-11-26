@@ -1,0 +1,53 @@
+# The atlas: QLever (SPARQL endpoint), the vote service, and nginx in front of them.
+#
+#   cp .env.example .env        # then edit it
+#   deploy/build-index.sh "$ATLAS_RELEASES_DIR/$ATLAS_RELEASE"
+#   docker compose --env-file .env -f deploy/docker-compose.yml up -d
+#
+# Only nginx is reachable from outside, on ATLAS_BIND:ATLAS_PORT. Put TLS and the public host name
+# in a reverse proxy in front of it (docs/deployment.md).
+name: flopo-atlas
+
+services:
+  qlever:
+    image: ${QLEVER_IMAGE:-adfreiburg/qlever:latest}
+    entrypoint: ["/qlever/qlever-server"]
+    working_dir: /data
+    user: "${ATLAS_UID:-1000}:${ATLAS_GID:-1000}"
+    command: ["-i", "atlas", "-p", "7001", "-j", "${QLEVER_THREADS:-4}", "-m", "${QLEVER_MEMORY:-4G}",
+              "-c", "${QLEVER_CACHE:-1G}", "-s", "${QLEVER_TIMEOUT:-60s}"]
+    volumes:
+      - ${ATLAS_RELEASES_DIR:?set ATLAS_RELEASES_DIR in .env}/${ATLAS_RELEASE:?set ATLAS_RELEASE in .env}/index:/data
+    restart: unless-stopped
+
+  feedback:
+    build:
+      context: ..
+      dockerfile: deploy/feedback/Dockerfile
+    user: "${ATLAS_UID:-1000}:${ATLAS_GID:-1000}"
+    environment:
+      FEEDBACK_SECRET: ${FEEDBACK_SECRET:?set FEEDBACK_SECRET in .env (32 characters or more)}
+      FEEDBACK_PUBLIC_BASE: ${ATLAS_PUBLIC_URL:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      ORCID_CLIENT_ID: ${ORCID_CLIENT_ID:-}
+      ORCID_CLIENT_SECRET: ${ORCID_CLIENT_SECRET:-}
+    volumes:
+      - ${ATLAS_FEEDBACK_DIR:?set ATLAS_FEEDBACK_DIR in .env}:/data
+    restart: unless-stopped
+
+  nginx:
+    image: ${NGINX_IMAGE:-nginx:1.27-alpine}
+    depends_on: [qlever, feedback]
+    environment:
+      ATLAS_RELEASE: ${ATLAS_RELEASE}
+      ATLAS_QLEVER_UPSTREAM: qlever:7001
+      ATLAS_FEEDBACK_UPSTREAM: feedback:7010
+      ATLAS_TRUSTED_PROXY: ${ATLAS_TRUSTED_PROXY:-127.0.0.1}
+      ATLAS_SPARQL_RATE: ${ATLAS_SPARQL_RATE:-10r/s}
+    volumes:
+      - ./nginx/atlas.conf.template:/etc/nginx/templates/atlas.conf.template:ro
+      - ${ATLAS_RELEASES_DIR}:/srv/atlas:ro
+    ports:
+      - "${ATLAS_BIND:-127.0.0.1}:${ATLAS_PORT:-8080}:80"
+    restart: unless-stopped
