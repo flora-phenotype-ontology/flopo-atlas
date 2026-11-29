@@ -102,6 +102,7 @@ See [docs/development.md](docs/development.md).
 | [docs/reference.md](docs/reference.md) | Input formats, output files, configuration, checks. |
 | [docs/development.md](docs/development.md) | Tests, layout, how to extend. |
 | [docs/deployment.md](docs/deployment.md) | The deployment recipe. |
+| [docs/photo-traits.md](docs/photo-traits.md) | The Photo traits page: maps of traits read from iNaturalist photographs, and its files. |
 
 ## Licence
 

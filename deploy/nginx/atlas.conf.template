@@ -97,6 +97,16 @@ server {
         add_header Cache-Control "public, max-age=86400";
     }
 
+    # Photo-trait maps of the Photo traits page, stored gzip-compressed only (NAME.json.gz) and sent as they are;
+    # gunzip covers a client without gzip. "^~" keeps the data-IRI patterns below from matching these paths.
+    location ^~ /photomap/ {
+        gzip_static always;
+        gunzip on;
+        default_type application/json;
+        add_header X-Atlas-Release ${ATLAS_RELEASE} always;
+        add_header Cache-Control "public, max-age=3600";
+    }
+
     # Bulk downloads of the release (flopo-atlas downloads). "^~" keeps the data-IRI patterns
     # below from matching these paths.
     location ^~ /downloads/ {

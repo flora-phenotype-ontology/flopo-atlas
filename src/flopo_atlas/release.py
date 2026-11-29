@@ -93,6 +93,25 @@ def _places(release: Path, data: Path) -> None:
             (release / "web" / name).write_text(empty + "\n", encoding="utf-8")
 
 
+def _photomap(release: Path, data: Path) -> None:
+    """Photo-trait maps of the Photo traits page (``data/photomap``: TRAIT/index, world, g/GENUS, f/FAMILY, fine/TRAIT/...,
+    gzip-compressed, built from iNaturalist photographs with FLOPOVision), hard-linked into web/photomap/."""
+
+    src = data / "photomap"
+    if not src.is_dir():
+        return
+    for source in src.rglob("*"):
+        target = release / "web" / "photomap" / source.relative_to(src)
+        if source.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(source, target)
+        except OSError:
+            shutil.copy2(source, target)
+
+
 def build(stamp: str, out: Path, data: Path, web: Path = WEB) -> Path:
     """Make the release ``stamp`` from a data directory; returns its path. The stamp must be new."""
 
@@ -111,6 +130,7 @@ def build(stamp: str, out: Path, data: Path, web: Path = WEB) -> Path:
     shutil.copytree(web, release / "web")
     shutil.copy2(data / "summary.json", release / "web" / "summary.json")
     _places(release, data)
+    _photomap(release, data)
     inat = data / "inaturalist.json"
     if inat.exists():
         shutil.copy2(inat, release / "web" / "inaturalist.json")
@@ -164,6 +184,7 @@ def build_web(stamp: str, base: Path, out: Path, data: Path, web: Path = WEB) ->
     shutil.copytree(web, release / "web")
     shutil.copy2(base / "web" / "summary.json", release / "web" / "summary.json")
     _places(release, base if (base / "rdf").is_dir() else data)
+    _photomap(release, data)
     inat = data / "inaturalist.json"
     if inat.exists():
         shutil.copy2(inat, release / "web" / "inaturalist.json")
