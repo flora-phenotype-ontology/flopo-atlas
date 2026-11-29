@@ -32,8 +32,8 @@ the maps are not available).
 
 | File | Content |
 |---|---|
-| `traits.json` | per trait: label, which photographs count (`flowers`, `fruits`, `all`), held-out agreement with the floras, the commonest value and its agreement |
-| `TRAIT/index.json` | values, cell size, number of photographs, and `[name, rank, family, photographs, cells]` for every taxon (search) |
+| `traits.json` | per trait: label, which photographs count (`flowers`, `fruits`, `all`), held-out agreement with the floras, the commonest value and its agreement, the number of photographs (`photographs`) and the 15 most photographed species (`top`) |
+| `TRAIT/index.json` | values, cell size, number of photographs, and `[name, rank, family, photographs, cells]` for every taxon; fetched only when the search box is used, since it is about 2 MB per trait |
 | `TRAIT/world.json` | all photographs, per cell |
 | `TRAIT/f/FAMILY.json` | one family, per cell, and its genera |
 | `TRAIT/g/GENUS.json` | one genus, per cell, and every species of it, per cell |
